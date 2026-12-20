@@ -27,7 +27,7 @@ It is designed for:
 - **Needs to keep in mind:** Plain-language directions, tolerance for minor human imperfections, and clear distinction between valley folds, mountain folds, and letter-folding creases.
 
 *(Once you add a diagram or photo to your repo, link it here like this:)*
-![Origami paper example](https://upload.wikimedia.org/wikipedia/commons/5/5e/Sleeping_cat_on_her_back.jpg)
+
 
 ```python
 def recommend_model(paper_shape, skill_level):
