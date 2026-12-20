@@ -26,7 +26,6 @@ It is designed for:
 - **Users:** Students, hobbyists, and gift-makers who want clear, encouraging guidance without pausing a video every five seconds.
 - **Needs to keep in mind:** Plain-language directions, tolerance for minor human imperfections, and clear distinction between valley folds, mountain folds, and letter-folding creases.
 
-![OrigamiGuide folding steps](images/origami-guide-diagram.png)
 
 ```python
 def recommend_model(paper_shape, skill_level):
