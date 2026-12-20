@@ -1,79 +1,46 @@
-<!-- This is the markdown template for the final project of the Building AI course, 
-created by Reaktor Innovations and University of Helsinki. 
-Copy the template, paste it to your GitHub README and edit! -->
-
-# Building AI course
+# OrigamiGuide: Step-by-Step Paper Folding Assistant
 
 Final project for the Building AI course
 
 ## Summary
 
-Describe briefly in 2-3 sentences what your project is about. About 250 characters is a nice length! 
-
+OrigamiGuide is an AI-assisted paper-folding companion that helps beginners follow origami and letter-folding projects step by step. It recommends models based on paper size and skill level, and gives simple checks to help catch confusing creases early.
 
 ## Background
 
-Which problems does your idea solve? How common or frequent is this problem? What is your personal motivation? Why is this topic important or interesting?
+Paper folding looks simple on paper, yet a single unclear crease can ruin a model—especially with rectangular sheets, origami letters, or multi-step stars.
 
-This is how you make a list, if you need one:
-* problem 1
-* problem 2
-* etc.
+Problems this idea solves:
+- Static diagrams can be hard to read when a sheet is rotated or flipped mid-step.
+- Beginners often pick models that don't match their paper size or experience (for example, dense modular folds on thick cardstock).
+- Learners rarely know whether a mistake came from a wrong fold angle or just uneven alignment.
 
+My personal motivation comes from folding envelope-style, heart-shaped, and star-shaped paper letters, where neat edges and proportions matter as much as the final shape. Building a guided assistant makes creative folding less frustrating for anyone starting out.
 
 ## How is it used?
 
-Describe the process of using the solution. In what kind situations is the solution needed (environment, time, etc.)? Who are the users, what kinds of needs should be taken into account?
+A user chooses their paper dimensions (such as square origami paper or rectangular notebook/letter sheets), skill level, and goal (decor, gift, or letter fold). OrigamiGuide suggests a project, walks through one crease at a time, and lets the user upload a quick photo of their current fold to check alignment before moving on.
 
-Images will make your README look nice!
-Once you upload an image to your repository, you can link link to it like this (replace the URL with file path, if you've uploaded an image to Github.)
-![Cat](https://upload.wikimedia.org/wikipedia/commons/5/5e/Sleeping_cat_on_her_back.jpg)
+It is designed for:
+- **Environment:** At a desk or table with good overhead lighting during craft sessions, classroom breaks, or gift prep.
+- **Users:** Students, hobbyists, and gift-makers who want clear, encouraging guidance without pausing a video every five seconds.
+- **Needs to keep in mind:** Plain-language directions, tolerance for minor human imperfections, and clear distinction between valley folds, mountain folds, and letter-folding creases.
 
-If you need to resize images, you have to use an HTML tag, like this:
-<img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Sleeping_cat_on_her_back.jpg" width="300">
+*(Once you add a diagram or photo to your repo, link it here like this:)*
+![Origami paper example](https://upload.wikimedia.org/wikipedia/commons/5/5e/Sleeping_cat_on_her_back.jpg)
 
-This is how you create code examples:
-```
-def main():
-   countries = ['Denmark', 'Finland', 'Iceland', 'Norway', 'Sweden']
-   pop = [5615000, 5439000, 324000, 5080000, 9609000]   # not actually needed in this exercise...
-   fishers = [1891, 2652, 3800, 11611, 1757]
+```python
+def recommend_model(paper_shape, skill_level):
+    catalog = [
+        {"name": "Pocket Envelope Letter", "shape": "rectangle", "level": "beginner"},
+        {"name": "Origami Heart Letter", "shape": "rectangle", "level": "intermediate"},
+        {"name": "Four-Pointed Star Fold", "shape": "square_or_rect", "level": "intermediate"},
+    ]
+    matches = [
+        item["name"]
+        for item in catalog
+        if item["level"] == skill_level and (item["shape"] == paper_shape or item["shape"] == "square_or_rect")
+    ]
+    return matches or ["Pocket Envelope Letter"]
 
-   totPop = sum(pop)
-   totFish = sum(fishers)
-
-   # write your solution here
-
-   for i in range(len(countries)):
-      print("%s %.2f%%" % (countries[i], 100.0))    # current just prints 100%
-
-main()
-```
-
-
-## Data sources and AI methods
-Where does your data come from? Do you collect it yourself or do you use data collected by someone else?
-If you need to use links, here's an example:
-[Twitter API](https://developer.twitter.com/en/docs)
-
-| Syntax      | Description |
-| ----------- | ----------- |
-| Header      | Title       |
-| Paragraph   | Text        |
-
-## Challenges
-
-What does your project _not_ solve? Which limitations and ethical considerations should be taken into account when deploying a solution like this?
-
-## What next?
-
-How could your project grow and become something even more? What kind of skills, what kind of assistance would you  need to move on? 
-
-
-## Acknowledgments
-
-* list here the sources of inspiration 
-* do not use code, images, data etc. from others without permission
-* when you have permission to use other people's materials, always mention the original creator and the open source / Creative Commons licence they've used
-  <br>For example: [Sleeping Cat on Her Back by Umberto Salvagnin](https://commons.wikimedia.org/wiki/File:Sleeping_cat_on_her_back.jpg#filelinks) / [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
-* etc
+print(recommend_model("rectangle", "beginner"))
